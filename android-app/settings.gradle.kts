@@ -5,11 +5,6 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-dependencyResolutionManagement {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
+
 rootProject.name = "KhaneyeMa"
 include(":app")
