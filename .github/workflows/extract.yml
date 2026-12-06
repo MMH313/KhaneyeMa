@@ -2,8 +2,6 @@ name: Extract plugin zip
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'KhaneyyeMa1.4.3.zip'
 
 permissions:
   contents: write
@@ -16,19 +14,19 @@ jobs:
 
       - name: Unzip and move plugin files to repo root
         run: |
-          unzip -q KhaneyyeMa1.4.3.zip -d /tmp/plugin
-          rm -f KhaneyyeMa1.4.3.zip
-          rm -f .github/workflows/extract.yml
-          # remove any placeholder except the workflow being deleted
-          if [ -d /tmp/plugin/KhaneyyeMa ] || [ -d /tmp/plugin/khaneyema ]; then
-            cp -a /tmp/plugin/*/ . 
+          if [ -f KhaneyyeMa1.4.3.zip ]; then
+            unzip -q KhaneyyeMa1.4.3.zip -d /tmp/plugin
+            rm -f KhaneyyeMa1.4.3.zip
+            rm -f .github/workflows/extract.yml
+            if [ -d /tmp/plugin/KhaneyyeMa ] || [ -d /tmp/plugin/khaneyema ]; then
+              cp -a /tmp/plugin/*/ .
+            else
+              cp -a /tmp/plugin/. .
+            fi
             rm -rf /tmp/plugin
-          else
-            cp -a /tmp/plugin/. .
-            rm -rf /tmp/plugin
+            find . -name '__MACOSX' -type d -exec rm -rf {} + || true
+            find . -name '.DS_Store' -delete || true
           fi
-          find . -name '__MACOSX' -type d -exec rm -rf {} + || true
-          find . -name '.DS_Store' -delete || true
 
       - name: Commit extracted files
         run: |
