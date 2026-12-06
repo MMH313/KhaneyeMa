@@ -1,0 +1,1268 @@
+/**
+ * استایل‌های کادر اصلی ایزوله، سربرگ‌ها و فرم‌های سامانه همکاری خانه ما
+ * نسخه مدرن و ارتقایافته رابط کاربری (UI/UX) با فونت وزیرمتن و هدر چسبنده
+ */
+
+/* ۱. تزریق رسمی فونت وب استاندارد وزیرمتن */
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+#wpadminbar { 
+	display: none !important; 
+}
+
+html { 
+	margin-top: 0 !important; 
+}
+
+/* اعمال فراگیر و قطعی فونت وزیرمتن بر کل کادر برنامه، پاپ‌آپ‌ها، توست‌ها و ورودی‌ها */
+.fms-app-viewport,
+.fms-app-viewport *,
+.fms-app-viewport input,
+.fms-app-viewport button,
+.fms-app-viewport select,
+.fms-app-viewport textarea,
+.fms-modal-backdrop,
+.fms-modal-backdrop *,
+.fms-toast-container,
+.fms-toast-container * {
+	font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif !important;
+}
+
+/* ظرف ایزوله مرکزی (Viewport) */
+.fms-app-viewport {
+	direction: rtl;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 880px;
+	margin: 15px auto;
+	background: #ffffff;
+	border-radius: 20px;
+	box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+	border: 1px solid #e2e8f0;
+	overflow: hidden;
+	min-height: 650px;
+	display: flex;
+	flex-direction: column;
+	line-height: 1.6;
+}
+
+/* هدر چسبنده بالایی (Sticky Header) - مقیاس ۱.۵ برابر با حاشیه‌های متراکم */
+.fms-app-header {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	background: #0f172a;
+	color: #ffffff;
+	padding: 12px 14px;
+	box-sizing: border-box;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	margin: 0 !important;
+}
+.fms-app-header .brand {
+	font-size: 16px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: #f8fafc;
+	letter-spacing: -0.3px;
+}
+
+/* آیکون برند با ابعاد ۱.۵ برابر (۴۸ پیکسل) */
+.fms-brand-icon {
+	width: 48px;
+	height: 48px;
+	background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 26px;
+	box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+	flex-shrink: 0;
+}
+
+.fms-app-header .user-badge {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+/* آواتار کاربر با ابعاد ۱.۵ برابر (۵۲ پیکسل) */
+.fms-user-avatar {
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 2px solid var(--fms-level-primary, #38bdf8);
+	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+	flex-shrink: 0;
+}
+
+/* متن کاربر در دو سطر فشرده */
+.fms-user-info-text {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	line-height: 1.3;
+	text-align: right;
+}
+
+.fms-user-info-text .fms-welcome-line {
+	font-size: 11px;
+	color: #94a3b8;
+	font-weight: normal;
+}
+
+.fms-user-info-text .fms-username-line {
+	color: #f8fafc;
+	font-size: 14px;
+	font-weight: 700;
+	margin-top: 1px;
+}
+
+/* دکمه خروج فقط ضربدر قرمز با ابعاد متناسب ۳۴ پیکسل */
+.fms-btn-switch {
+	width: 34px;
+	height: 34px;
+	background: rgba(239, 68, 68, 0.15);
+	color: #ef4444;
+	border: 1px solid rgba(239, 68, 68, 0.35);
+	border-radius: 50%;
+	text-decoration: none;
+	font-size: 16px;
+	font-weight: bold;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.2s ease;
+	flex-shrink: 0;
+	line-height: 1;
+}
+
+.fms-btn-switch:hover {
+	background: #dc2626;
+	color: #ffffff;
+	border-color: #dc2626;
+	transform: scale(1.05);
+}
+
+/* نوار سربرگ‌های چسبیده بدون واسطه به هدر */
+.fms-tabs-nav {
+	position: sticky;
+	top: 0;
+	z-index: 999;
+	display: flex;
+	justify-content: center;
+	align-items: stretch;
+	background: #ffffff;
+	border-bottom: 2px solid #e2e8f0;
+	padding: 0 !important;
+	margin: 0 !important;
+	overflow-x: auto;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+	width: 100%;
+}
+
+.fms-tabs-nav::-webkit-scrollbar {
+	display: none;
+}
+
+.fms-tab-btn {
+	background: transparent;
+	border: none;
+	border-bottom: 3px solid transparent;
+	padding: 11px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	font-family: inherit;
+	color: #64748b;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: all 0.2s ease;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border-radius: 0;
+	margin: 0;
+}
+
+.fms-tab-btn:hover {
+	color: #0f172a;
+	background: #f8fafc;
+}
+
+.fms-tab-btn.active {
+	color: #2563eb;
+	background: #ffffff;
+	border-bottom-color: #2563eb;
+	font-weight: 700;
+}
+
+.fms-tab-icon {
+	font-size: 32px;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.fms-tab-text {
+	display: inline-block;
+	line-height: 1;
+}
+
+/* ریشه متغیرهای پیش‌فرض تم سطوح گیمیفیکیشن */
+:root {
+	--fms-level-primary: #3b82f6;
+	--fms-level-border: #93c5fd;
+	--fms-level-bg: #f0f7ff;
+	--fms-level-card-bg: #ffffff;
+}
+
+/* بدنه کادر محتوا با پس‌زمینه تم محیطی پویا */
+.fms-app-body {
+	flex: 1;
+	padding: 20px;
+	background: var(--fms-level-bg, #f8fafc) !important;
+	overflow-y: auto;
+	overflow-x: hidden;
+	transition: background 0.3s ease;
+}
+
+/* رنگ‌آمیزی فراگیر حاشیه‌ها و خطوط بر اساس رنگ سطح */
+.fms-app-viewport .postbox,
+.fms-app-viewport .fms-card,
+.fms-app-viewport [style*="border: 1px solid #e2e8f0"],
+.fms-app-viewport [style*="border: 2px solid #e2e8f0"],
+.fms-app-viewport [style*="border: 1px solid #cbd5e1"] {
+	border-color: var(--fms-level-border, #cbd5e1) !important;
+}
+
+/* پس‌زمینه ملایم کارت‌های داخلی */
+.fms-app-viewport [style*="background: #ffffff"],
+.fms-app-viewport [style*="background: #fff"] {
+	background: var(--fms-level-card-bg, #ffffff) !important;
+}
+
+.fms-tab-pane {
+	display: none;
+}
+
+.fms-tab-pane.active {
+	display: block !important;
+	animation: fmsSlideFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fmsSlideFadeIn {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+/* بهینه‌سازی فرم ورود */
+.fms-login-box {
+	max-width: 360px;
+	margin: 50px auto;
+	background: #ffffff;
+	padding: 30px;
+	border-radius: 16px;
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+	text-align: center;
+}
+
+.fms-form-group {
+	text-align: right;
+	margin-bottom: 16px;
+}
+
+.fms-form-group label {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	margin-bottom: 6px;
+	color: #475569;
+}
+
+.fms-input {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	box-sizing: border-box;
+	font-size: 13px;
+	font-family: inherit;
+	outline: none;
+	transition: all 0.2s;
+}
+
+.fms-input:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.fms-btn-submit {
+	width: 100%;
+	background: #2563eb;
+	color: #ffffff;
+	border: none;
+	padding: 11px;
+	border-radius: 8px;
+	font-weight: 700;
+	font-size: 13px;
+	font-family: inherit;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.fms-btn-submit:hover {
+	background: #1d4ed8;
+}
+
+/* انیمیشن تشویقی ستاره‌ها */
+.fms-star-burst {
+	position: fixed;
+	pointer-events: none;
+	font-size: 24px;
+	z-index: 99999;
+	animation: fmsStarFly 1.2s ease-out forwards;
+}
+
+@keyframes fmsStarFly {
+	0% { opacity: 1; transform: scale(0.5) translate(0, 0); }
+	100% { opacity: 0; transform: scale(1.8) translate(var(--tx), var(--ty)); }
+}
+
+/* بهینه‌سازی موبایل: وسط‌چین کامل، سربرگ فعال با نام و آیکون، سایر سربرگ‌ها صرفاً آیکون */
+@media (max-width: 768px) {
+	.fms-app-viewport {
+		margin: 0 !important;
+		border-radius: 0 !important;
+		border: none !important;
+		min-height: 100vh;
+	}
+	.fms-tabs-nav {
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+		padding: 0 2px !important;
+		gap: 2px !important;
+		width: 100% !important;
+	}
+.fms-tab-btn {
+		padding: 8px 10px !important;
+		font-size: 13px !important;
+		flex: 0 0 auto !important;
+		justify-content: center !important;
+		min-width: 44px;
+		min-height: 44px;
+	}
+	.fms-tabs-nav .fms-tab-icon {
+		font-size: 30px !important;
+	}
+	/* مخفی‌سازی قطعی متن در همه سربرگ‌های غیرفعال والدین و فرزندان */
+	.fms-tabs-nav .fms-tab-btn:not(.active) .fms-tab-text {
+		display: none !important;
+	}
+	/* نمایش واضح متن در سربرگ فعال */
+	.fms-tabs-nav .fms-tab-btn.active .fms-tab-text {
+		display: inline-block !important;
+		margin-right: 4px !important;
+	}
+}
+/* ========================================================
+   بهینه‌سازی تجربه کاربری موبایل و مودال‌ها (نسخه ۱.۱ - اصلاح ۲۶)
+   ======================================================== */
+.fms-modal-box,
+.fms-popup-card,
+.fms-login-box {
+	max-height: 85dvh;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	box-sizing: border-box;
+}
+
+/* جلوگیری از ارسال تکراری فرم‌ها */
+form[data-submitted="true"] button[type="submit"],
+form[data-submitted="true"] input[type="submit"] {
+	opacity: 0.7 !important;
+	cursor: not-allowed !important;
+	pointer-events: none !important;
+}
+/* ========================================================
+   استایل‌ها و انیمیشن‌های تعاملی نسخه ۱.۲ (اصلاح ۲۶ چک‌لیست)
+   ======================================================== */
+
+/* جلوه درخشش کلید طلایی روز */
+@keyframes goldenGlow {
+	0% { filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4)); transform: scale(1); }
+	50% { filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.8)); transform: scale(1.05); }
+	100% { filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4)); transform: scale(1); }
+}
+
+.fms-golden-key-active {
+	animation: goldenGlow 2.5s infinite ease-in-out;
+}
+
+/* انیمیشن پاپ‌آپ‌های تمام‌صفحه */
+@keyframes popIn {
+	0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+	100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.fms-pop-in {
+	animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* استایل کارت‌های انتخابی تم هدیه P2P */
+.fms-theme-box {
+	transition: all 0.25s ease;
+	user-select: none;
+}
+
+.fms-theme-box:hover {
+	border-color: #93c5fd !important;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px rgba(59, 130, 246, 0.1);
+}
+
+.fms-theme-box.selected {
+	border-color: #2563eb !important;
+	background: #eff6ff !important;
+	box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* کارت‌های نوار زمانی ۲۴ ساعته روز */
+.fms-timeline-slot {
+	border-radius: 12px;
+	padding: 12px;
+	transition: all 0.2s ease;
+}
+
+.fms-timeline-slot:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* مودال و انیمیشن صندوقچه شانس تربیتی */
+.fms-mystery-modal-backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(15, 23, 42, 0.82);
+	backdrop-filter: blur(6px);
+	z-index: 999999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+.fms-mystery-card {
+	background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+	border: 2px solid #facc15;
+	border-radius: 22px;
+	padding: 28px 24px;
+	max-width: 380px;
+	width: 100%;
+	text-align: center;
+	color: #ffffff;
+	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+	animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	position: relative;
+}
+
+.fms-mystery-chest {
+	font-size: 56px;
+	margin-bottom: 6px;
+	animation: chestShake 1.5s infinite ease-in-out;
+}
+
+@keyframes chestShake {
+	0%, 100% { transform: rotate(0deg); }
+	20%, 60% { transform: rotate(-8deg); }
+	40%, 80% { transform: rotate(8deg); }
+}
+
+.fms-mystery-prize-icon {
+	font-size: 40px;
+	margin: 8px 0;
+}
+
+.fms-mystery-title {
+	margin: 0 0 6px 0;
+	color: #facc15;
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.fms-mystery-desc {
+	margin: 0 0 18px 0;
+	font-size: 12px;
+	color: #cbd5e1;
+	line-height: 1.6;
+}
+
+.fms-mystery-btn {
+	background: #f59e0b;
+	color: #0f172a;
+	border: none;
+	padding: 11px 24px;
+	border-radius: 12px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+	transition: all 0.2s;
+}
+
+.fms-mystery-btn:hover {
+	background: #d97706;
+	transform: scale(1.03);
+}
+
+/* ========================================================
+   استایل‌های مودال سراسری و سیستم اعلان درجا (v1.3.0)
+   ======================================================== */
+
+body.fms-modal-open {
+	overflow: hidden !important;
+}
+
+/* پس‌زمینه محو شیشه‌ای سراسری */
+.fms-modal-backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(15, 23, 42, 0.65);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	box-sizing: border-box;
+	animation: fmsFadeInBackdrop 0.25s ease-out;
+}
+
+/* تنظیم دقیق و تفکیک‌شده لایه‌های مدیا لایبرری وردپرس نسبت به پاپ‌آپ سامانه (v1.4.0) */
+.media-modal-backdrop {
+	z-index: 150000 !important;
+}
+
+.media-modal {
+	z-index: 160000 !important;
+}
+
+@keyframes fmsFadeInBackdrop {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+/* کادر مودال تطبیقی سراسری (Center Modal در دسکتاپ و تبلت - نسخه ۱.۴) */
+.fms-modal-dialog {
+	background: #ffffff;
+	border-radius: 20px;
+	border: 1px solid #cbd5e1;
+	width: 100%;
+	max-width: 520px;
+	max-height: 88dvh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+	animation: fmsPopInCenter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+	box-sizing: border-box;
+	position: relative;
+}
+
+@keyframes fmsPopInCenter {
+	from { opacity: 0; transform: scale(0.92) translateY(12px); }
+	to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.fms-modal-header {
+	padding: 14px 18px;
+	background: #0f172a;
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	flex-shrink: 0;
+}
+
+.fms-modal-title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: #f8fafc;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.fms-modal-close {
+	background: rgba(239, 68, 68, 0.2);
+	color: #ef4444;
+	border: 1px solid rgba(239, 68, 68, 0.35);
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	font-size: 15px;
+	font-weight: bold;
+	transition: all 0.2s ease;
+	line-height: 1;
+}
+
+.fms-modal-close:hover {
+	background: #dc2626;
+	color: #ffffff;
+	border-color: #dc2626;
+	transform: scale(1.08);
+}
+
+.fms-modal-body {
+	padding: 18px;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	flex: 1;
+	line-height: 1.6;
+	font-size: 13px;
+	color: #334155;
+	background: #f8fafc;
+}
+
+/* ساختار Bottom-Sheet لمسی در موبایل با مهار نوار ناوبری و کیبورد (v1.4.0) */
+@media (max-width: 768px) {
+	.fms-modal-backdrop {
+		align-items: flex-end !important;
+		padding: 0 !important;
+	}
+
+	.fms-modal-dialog {
+		max-width: 100% !important;
+		border-radius: 24px 24px 0 0 !important;
+		max-height: 85dvh !important;
+		margin: 0 !important;
+		border-bottom: none !important;
+		animation: fmsSlideUpSheet 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+		padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+	}
+
+	/* ایجاد حاشیه تنفس در انتهای فرم تا دکمه ثبت کاملاً بالا و در دید آزاد باشد */
+	.fms-modal-body {
+		padding-bottom: calc(45px + env(safe-area-inset-bottom, 0px)) !important;
+	}
+
+	@keyframes fmsSlideUpSheet {
+		from { transform: translateY(100%); }
+		to { transform: translateY(0); }
+	}
+}
+
+/* وضعیت لودینگ و مهار ارسال مکرر فرم‌های پاپ‌آپ */
+.fms-modal-loading-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.75);
+	backdrop-filter: blur(2px);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	z-index: 10;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.fms-modal-loading-overlay.active {
+	display: flex !important;
+}
+
+.fms-spinner {
+	width: 34px;
+	height: 34px;
+	border: 3.5px solid #cbd5e1;
+	border-top-color: #2563eb;
+	border-radius: 50%;
+	animation: fmsSpin 0.75s linear infinite;
+}
+
+@keyframes fmsSpin {
+	to { transform: rotate(360deg); }
+}
+
+/* ========================================================
+   کانتینر و کارت‌های اعلان توست شناور (Toast Engine)
+   ======================================================== */
+
+.fms-toast-container {
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	z-index: 9999999;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	max-width: 360px;
+	width: calc(100% - 40px);
+	pointer-events: none;
+}
+
+.fms-toast-item {
+	pointer-events: auto;
+	background: #ffffff;
+	border-radius: 12px;
+	padding: 12px 14px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.2);
+	border: 1px solid #e2e8f0;
+	position: relative;
+	overflow: hidden;
+	animation: fmsToastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	direction: rtl;
+}
+
+@keyframes fmsToastSlideIn {
+	from { opacity: 0; transform: translateY(-15px) scale(0.95); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.fms-toast-icon {
+	font-size: 20px;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+.fms-toast-content {
+	flex: 1;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1e293b;
+	line-height: 1.4;
+}
+
+.fms-toast-close {
+	background: transparent;
+	border: none;
+	color: #94a3b8;
+	cursor: pointer;
+	font-size: 14px;
+	padding: 2px 4px;
+	line-height: 1;
+	border-radius: 4px;
+}
+
+.fms-toast-close:hover {
+	color: #0f172a;
+	background: #f1f5f9;
+}
+
+.fms-toast-progress {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	height: 3px;
+	background: #2563eb;
+	width: 100%;
+	animation: fmsToastProgress linear forwards;
+}
+
+@keyframes fmsToastProgress {
+	from { width: 100%; }
+	to { width: 0%; }
+}
+
+.fms-toast-success .fms-toast-progress { background: #10b981; }
+.fms-toast-error .fms-toast-progress { background: #ef4444; }
+.fms-toast-warning .fms-toast-progress { background: #f59e0b; }
+.fms-toast-info .fms-toast-progress { background: #3b82f6; }
+
+@media (max-width: 640px) {
+	.fms-toast-container {
+		top: 10px;
+		right: 10px;
+		left: 10px;
+		width: auto;
+		max-width: none;
+	}
+}
+
+/* ========================================================
+   ایزوله‌سازی استایل مدیریتی والدین (BASE-06 Parent Theme v1.3.0)
+   ======================================================== */
+.fms-app-viewport.fms-theme-parent {
+	--fms-level-primary: #2563eb !important;
+	--fms-level-border: #cbd5e1 !important;
+	--fms-level-bg: #f8fafc !important;
+	--fms-level-card-bg: #ffffff !important;
+	background: #ffffff !important;
+	border-color: #cbd5e1 !important;
+}
+
+.fms-app-viewport.fms-theme-parent .fms-app-body {
+	background: #f8fafc !important;
+}
+
+.fms-app-viewport.fms-theme-parent .fms-tabs-nav {
+	background: #ffffff !important;
+	border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.fms-app-viewport.fms-theme-parent .fms-tab-btn {
+	color: #64748b !important;
+}
+
+.fms-app-viewport.fms-theme-parent .fms-tab-btn:hover {
+	color: #0f172a !important;
+	background: #f1f5f9 !important;
+}
+
+.fms-app-viewport.fms-theme-parent .fms-tab-btn.active {
+	color: #1e40af !important;
+	background: #ffffff !important;
+	border-bottom-color: #1e40af !important;
+	font-weight: 700 !important;
+}
+
+.fms-app-viewport.fms-theme-parent .fms-card,
+.fms-app-viewport.fms-theme-parent .postbox {
+	background: #ffffff !important;
+	border-color: #e2e8f0 !important;
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ========================================================
+   تکمیل فاز ۱ (v1.3.0): دستگیره باتم‌شیت، وضعیت‌های توست و فرم والد
+   ======================================================== */
+
+/* دستگیره لمسی بالای Bottom-Sheet در موبایل با حساسیت لمس بهبودیافته (v1.4.0) */
+.fms-bottom-sheet-handle {
+	display: none;
+	width: 48px;
+	height: 5px;
+	background: #94a3b8;
+	border-radius: 4px;
+	margin: 10px auto 6px auto;
+	flex-shrink: 0;
+	cursor: grab;
+	touch-action: pan-y;
+}
+
+@media (max-width: 768px) {
+	.fms-bottom-sheet-handle {
+		display: block;
+	}
+}
+
+/* کارت‌های اعلان توست بر اساس وضعیت عملیات */
+.fms-toast-item.fms-toast-success {
+	border-right: 4px solid #10b981;
+}
+
+.fms-toast-item.fms-toast-error {
+	border-right: 4px solid #ef4444;
+}
+
+.fms-toast-item.fms-toast-warning {
+	border-right: 4px solid #f59e0b;
+}
+
+.fms-toast-item.fms-toast-info {
+	border-right: 4px solid #3b82f6;
+}
+
+/* خنثی‌سازی کامل ورودی‌ها و کلیدهای پنل والد در برابر رنگ‌های گیمیفیکیشن */
+.fms-app-viewport.fms-theme-parent input:focus,
+.fms-app-viewport.fms-theme-parent select:focus,
+.fms-app-viewport.fms-theme-parent textarea:focus {
+	border-color: #2563eb !important;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+
+.fms-app-viewport.fms-theme-parent .fms-btn-primary {
+	background: #2563eb !important;
+	border-color: #2563eb !important;
+	color: #ffffff !important;
+}
+
+.fms-app-viewport.fms-theme-parent .fms-btn-primary:hover {
+	background: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+}
+
+/* ========================================================
+   استایل‌های ماژول جدول زمان‌بندی روزانه ۱۸ ساعته و ناوبری ۵ روزه (v1.4.0)
+   ======================================================== */
+
+/* نوار ناوبری ۵ روزه شناور */
+.fms-schedule-5day-nav {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 16px;
+	overflow-x: auto;
+	padding-bottom: 4px;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+.fms-schedule-5day-nav::-webkit-scrollbar {
+	display: none;
+}
+
+.fms-nav-day-btn {
+	flex: 1;
+	min-width: 68px;
+	padding: 9px 4px;
+	border: 1.5px solid #cbd5e1;
+	border-radius: 10px;
+	background: #ffffff;
+	color: #334155;
+	font-size: 11.5px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	text-align: center;
+	white-space: nowrap;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.fms-nav-day-btn:hover {
+	border-color: #93c5fd;
+	background: #f8fafc;
+}
+
+.fms-nav-day-btn.active {
+	border-color: #2563eb !important;
+	background: #2563eb !important;
+	color: #ffffff !important;
+	box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+}
+
+/* شبکه ماتریس و بلوک‌های زمانی ۴ گانه */
+.fms-schedule-matrix {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.fms-time-block-section {
+	background: #ffffff;
+	border-radius: 14px;
+	padding: 14px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+	transition: all 0.2s ease;
+	box-sizing: border-box;
+}
+
+.fms-time-block-section[data-slot-key="morning"] {
+	border: 1.5px solid #bae6fd;
+}
+.fms-time-block-section[data-slot-key="afternoon"] {
+	border: 1.5px solid #fef08a;
+}
+.fms-time-block-section[data-slot-key="evening"] {
+	border: 1.5px solid #fed7aa;
+}
+.fms-time-block-section[data-slot-key="night"] {
+	border: 1.5px solid #cbd5e1;
+}
+
+.fms-time-block-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 10px;
+	border-bottom: 1px dashed #e2e8f0;
+	padding-bottom: 8px;
+}
+
+.fms-slot-entries-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* کارت برنامه‌های ثبت‌شده در اسلات */
+.fms-schedule-entry-card {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 8px 12px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	transition: background 0.15s ease;
+}
+
+.fms-schedule-entry-card:hover {
+	background: #f1f5f9;
+}
+
+.fms-schedule-time-badge {
+	font-size: 11px;
+	font-weight: 700;
+	color: #2563eb;
+	background: #eff6ff;
+	padding: 2px 6px;
+	border-radius: 4px;
+	margin-left: 6px;
+}
+
+/* ========================================================
+   استایل‌های ماتریس پیشرفته ۱۸ ساعته و اشتراک اسلات (v1.4.1)
+   ======================================================== */
+
+/* کانتینر اصلی خط زمان ۱۸ ساعته (۰۶:۰۰ تا ۲۴:۰۰) */
+.fms-timeline-container {
+	position: relative;
+	width: 100%;
+	background: #ffffff;
+	border: 1.5px solid #cbd5e1;
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+	margin-top: 14px;
+	box-sizing: border-box;
+}
+
+/* ساختار شبکه ماتریس: ستون خط‌کش زمان در راست و ستون محتوا در چپ */
+.fms-timeline-grid {
+	display: grid;
+	grid-template-columns: 56px 1fr;
+	position: relative;
+	background: #ffffff;
+	user-select: none;
+}
+
+/* خط‌کش عمودی زمان */
+.fms-time-ruler {
+	display: flex;
+	flex-direction: column;
+	border-left: 1px solid #e2e8f0;
+	background: #f8fafc;
+}
+
+.fms-ruler-hour {
+	height: 128px; /* معادل ۴ اسلات ۳۲ پیکسلی */
+	border-bottom: 1px solid #cbd5e1;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding-top: 4px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #64748b;
+	box-sizing: border-box;
+}
+
+/* ستون ردیف‌های زمانی و اسلات‌های ۱۵ دقیقه‌ای */
+.fms-slots-track {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+}
+
+/* اسلات خالی ۱۵ دقیقه‌ای با ارتفاع استاندارد ۳۲ پیکسل */
+.fms-quantum-slot {
+	height: 32px;
+	border-bottom: 1px dashed #f1f5f9;
+	box-sizing: border-box;
+	cursor: pointer;
+	transition: background 0.15s ease;
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding: 0 8px;
+}
+
+.fms-quantum-slot:nth-child(4n) {
+	border-bottom: 1px solid #e2e8f0; /* مرز انتهای هر ساعت */
+}
+
+.fms-quantum-slot:hover {
+	background: #f0f9ff;
+}
+
+.fms-quantum-slot.is-occupied {
+	cursor: default;
+}
+
+/* خط نشانگر زمان جاری (Red Needle) */
+.fms-current-time-line {
+	position: absolute;
+	right: 0;
+	left: 0;
+	height: 2px;
+	background: #ef4444;
+	z-index: 25;
+	pointer-events: none;
+}
+
+.fms-current-time-line::after {
+	content: '';
+	position: absolute;
+	right: 0;
+	top: -4px;
+	width: 10px;
+	height: 10px;
+	background: #ef4444;
+	border-radius: 50%;
+}
+
+/* کارت‌های زمان‌بندی روی خط زمان */
+.fms-timeline-card {
+	position: absolute;
+	right: 4px;
+	left: 4px;
+	border-radius: 8px;
+	padding: 4px 10px;
+	box-sizing: border-box;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+	border: 1px solid transparent;
+	overflow: hidden;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fms-timeline-card:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+	z-index: 15;
+}
+
+/* کلاس‌های امتداد عمودی پویا بر پایه کوانتوم ۱۵ دقیقه (ارتفاع پایه ۳۲ پیکسل) */
+.fms-timeline-card.span-1  { height: 30px; }  /* ۱۵ دقیقه */
+.fms-timeline-card.span-2  { height: 62px; }  /* ۳۰ دقیقه */
+.fms-timeline-card.span-3  { height: 94px; }  /* ۴۵ دقیقه */
+.fms-timeline-card.span-4  { height: 126px; } /* ۶۰ دقیقه (۱ ساعت) */
+.fms-timeline-card.span-5  { height: 158px; } /* ۷۵ دقیقه */
+.fms-timeline-card.span-6  { height: 190px; } /* ۹۰ دقیقه (۱.۵ ساعت) */
+.fms-timeline-card.span-8  { height: 254px; } /* ۱۲۰ دقیقه (۲ ساعت) */
+.fms-timeline-card.span-12 { height: 382px; } /* ۱۸۰ دقیقه (۳ ساعت) */
+
+/* تم‌های رنگی کارت‌های خط زمان بر مبنای نوع رویداد */
+.fms-timeline-card.type-routine {
+	background: #f3e8ff;
+	border-color: #c084fc;
+	color: #6b21a8;
+}
+
+.fms-timeline-card.type-fixed_event {
+	background: #e0e7ff;
+	border-color: #818cf8;
+	color: #3730a3;
+}
+
+.fms-timeline-card.type-task_reservation {
+	background: #e0f2fe;
+	border-color: #38bdf8;
+	color: #0369a1;
+}
+
+.fms-timeline-card.type-voluntary {
+	background: #fef3c7;
+	border-color: #f59e0b;
+	color: #92400e;
+}
+
+/* مکانیزم اشتراک اسلات برای کارهای خرد کمتر از ۱۵ دقیقه (Slot Sharing) */
+.fms-slot-shared {
+	display: flex !important;
+	flex-direction: row !important;
+	gap: 4px !important;
+	align-items: center !important;
+	height: 30px !important;
+	padding: 2px !important;
+	box-sizing: border-box;
+}
+
+.fms-micro-task-chip {
+	flex: 1;
+	height: 100%;
+	background: #f0fdf4;
+	border: 1px solid #86efac;
+	border-radius: 6px;
+	padding: 0 6px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 10.5px;
+	font-weight: 700;
+	color: #166534;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.fms-micro-task-chip .chip-time {
+	font-size: 9px;
+	color: #15803d;
+	background: rgba(22, 101, 52, 0.1);
+	padding: 1px 4px;
+	border-radius: 4px;
+}
+
+/* استایل متمایز رویدادهای لغوشده برای امروز (Single Cancellation) */
+.fms-timeline-card.is-cancelled-card {
+	background: #f1f5f9 !important;
+	border-color: #cbd5e1 !important;
+	color: #94a3b8 !important;
+	opacity: 0.65;
+	box-shadow: none !important;
+}
+
+.fms-timeline-card.is-cancelled-card .card-title {
+	text-decoration: line-through !important;
+	color: #64748b !important;
+}
+
+.fms-cancel-badge {
+	font-size: 9px;
+	font-weight: 800;
+	background: #fee2e2;
+	color: #dc2626;
+	padding: 1px 5px;
+	border-radius: 4px;
+	display: inline-block;
+	margin-right: 4px;
+}
+
+/* بهینه‌سازی ریسپانسیو ماتریس برای موبایل */
+@media (max-width: 640px) {
+	.fms-timeline-grid {
+		grid-template-columns: 46px 1fr;
+	}
+	.fms-ruler-hour {
+		font-size: 10px;
+	}
+	.fms-timeline-card {
+		padding: 2px 6px;
+		font-size: 11px;
+	}
+}
